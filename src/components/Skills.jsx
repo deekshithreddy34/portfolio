@@ -3,10 +3,15 @@ import { useInView } from 'react-intersection-observer'
 import SectionHeader from './SectionHeader'
 
 const groups = [
-  { title: 'Languages', tags: ['JavaScript', 'TypeScript', 'Java', 'SQL', 'HTML', 'CSS'] },
-  { title: 'Frameworks & Libraries', tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Recoil', 'Prisma ORM'] },
-  { title: 'Cloud & DevOps', tags: ['Docker', 'Kubernetes'] },
-  { title: 'Databases & Messaging', tags: ['PostgreSQL', 'MySQL', 'Redis', 'REST APIs'] },
+  { title: 'Languages', tags: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL', 'HTML', 'CSS'] },
+  { title: 'Frameworks & Libraries', tags: ['React.js', 'Next.js', 'Express.js', 'Node.js', 'Recoil', 'Tailwind CSS'] },
+  { title: 'AI/ML Fundamentals', tags: ['Neural Networks', 'Transformers', 'Attention Mechanisms', 'Tensors', 'PyTorch'] },
+  { title: 'AI Engineering', tags: ['Large Language Models (LLMs)', 'Retrieval-Augmented Generation (RAG)', 'Embeddings', 'Vector Search', 'Prompt Engineering', 'Context Engineering'] },
+  { title: 'Agentic AI', tags: ['AI Agents', 'Tool Calling', 'Agent Harnesses', 'Agentic Workflows'] },
+  { title: 'AI Evaluation & Observability', tags: ['LLM Evaluation', 'Agent Evaluation', 'LLM Observability', 'Tracing'] },
+  { title: 'Databases & Messaging', tags: ['PostgreSQL', 'MySQL', 'Prisma ORM', 'Redis', 'Pub/Sub', 'Message Queues'] },
+  { title: 'Backend & System Design', tags: ['REST APIs', 'WebSockets', 'Event-Driven Architecture', 'Asynchronous Processing', 'Database Transactions'] },
+  { title: 'DevOps & Tools', tags: ['Docker', 'Git', 'GitHub'] },
 ]
 
 export default function Skills() {
@@ -17,7 +22,7 @@ export default function Skills() {
       <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 48px' }}>
         <SectionHeader label="// skills" title="Technical Skills" sub="Technologies I work with day-to-day." />
 
-        <div ref={ref} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px,1fr))', gap: 16 }}>
+        <div ref={ref} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 16 }}>
           {groups.map((g, i) => (
             <motion.div
               key={g.title}

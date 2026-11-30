@@ -4,16 +4,38 @@ import SectionHeader from './SectionHeader'
 
 const projects = [
   {
+    name: 'Cloud Coding Agent',
+    desc: 'Cloud-based AI coding agent that takes software engineering tasks in natural language.',
+    bullets: [
+      'An agent harness coordinates LLM-driven coding tasks and backend execution.',
+      'A web interface lets developers submit and manage AI-assisted coding tasks.',
+    ],
+    tech: ['LLMs', 'Agent Harnesses', 'Agentic Workflows'],
+    github: 'https://github.com/deekshithreddy34/cloud-coding-agent',
+    live: 'https://cloud-coding-agent-theta.vercel.app/',
+  },
+  {
+    name: 'Advanced RAG Studio',
+    desc: 'Retrieval-Augmented Generation platform for exploring document retrieval and generating grounded responses.',
+    bullets: [
+      'Processes documents into chunks and uses embeddings and vector similarity search to retrieve relevant passages.',
+      'An interactive interface lets users explore retrieval workflows and generate responses from the retrieved context.',
+    ],
+    tech: ['RAG', 'LLMs', 'Embeddings', 'Vector Search'],
+    github: 'https://github.com/deekshithreddy34/advanced-rag',
+    live: 'https://advanced-rag-xi.vercel.app/overview',
+  },
+  {
     name: 'Stock Exchange Platform',
     desc: 'Real-time trading platform with live market data, order books, and trade execution.',
     bullets: [
-      'Live markets view with real-time price feeds and order book depth.',
-      'Full trading engine supporting buy/sell order placement and execution.',
-      'Deployed on GCP with a public production environment.',
+      'Separates the REST API, in-memory order matching, WebSocket market data, and asynchronous database processing.',
+      'Uses Redis queues and Pub/Sub to distribute order and trade events.',
+      'Supports market and limit orders, bid/ask order books, and real-time charts from time-series trade data.',
     ],
-    tech: ['React', 'Node.js', 'WebSockets', 'GCP'],
+    tech: ['React', 'Node.js', 'Redis', 'WebSockets'],
     github: 'https://github.com/deekshithreddy34/exchange',
-    // live: 'http://34.51.91.23/markets',
+    live: 'https://exchange-frontend-klb3nwrqc-deekshithreddy34s-projects.vercel.app/',
   },
   {
     name: 'Real-Time Chess App',
@@ -67,9 +89,9 @@ function Card({ p, i, inView }) {
         transition: 'border-color 0.2s',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
         <h3 style={{ fontSize: '0.975rem', fontWeight: 700, color: '#e8e8e8', lineHeight: 1.3 }}>{p.name}</h3>
-        <div style={{ display: 'flex', gap: 10, marginLeft: 12, flexShrink: 0 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {p.live && (
             <a href={p.live} target="_blank" rel="noreferrer" style={{
               display: 'flex', alignItems: 'center', gap: 5,
@@ -80,7 +102,7 @@ function Card({ p, i, inView }) {
             }}
               onMouseEnter={e => e.currentTarget.style.background = 'rgba(79,126,247,0.18)'}
               onMouseLeave={e => e.currentTarget.style.background = 'rgba(79,126,247,0.1)'}
-            ><i className="fas fa-arrow-up-right-from-square" style={{ fontSize: '0.65rem' }} /> Live</a>
+            >Live Demo</a>
           )}
           {p.github && (
             <a href={p.github} target="_blank" rel="noreferrer" style={{
@@ -90,7 +112,7 @@ function Card({ p, i, inView }) {
             }}
               onMouseEnter={e => e.currentTarget.style.color = '#e8e8e8'}
               onMouseLeave={e => e.currentTarget.style.color = '#555'}
-            ><i className="fab fa-github" style={{ fontSize: '0.95rem' }} /> Code</a>
+            ><i className="fab fa-github" aria-hidden="true" style={{ fontSize: '0.95rem' }} /> GitHub</a>
           )}
         </div>
       </div>
@@ -129,9 +151,9 @@ export default function Projects() {
   return (
     <section id="projects" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
       <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 48px' }}>
-        <SectionHeader label="// projects" title="Projects" sub="Selected work — shipped and in production." />
+        <SectionHeader label="// projects" title="Projects" />
 
-        <div ref={ref} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 16 }}>
+        <div ref={ref} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
           {projects.map((p, i) => <Card key={p.name} p={p} i={i} inView={inView} />)}
         </div>
 
