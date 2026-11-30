@@ -29,6 +29,43 @@ body {
 #root { min-height: 100vh; }
 a { text-decoration: none; }
 
+.resume-section {
+  display: flex;
+  justify-content: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid rgba(138, 167, 255, 0.3);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.resume-download i {
+  color: #8aa7ff;
+}
+
+.resume-download:hover {
+  background: #1b2234;
+  border-color: #8aa7ff;
+}
+
+.resume-download:focus-visible {
+  outline: 2px solid #8aa7ff;
+  outline-offset: 4px;
+}
+
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }

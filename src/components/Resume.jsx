@@ -1,13 +1,14 @@
 export default function Resume() {
   return (
-    <section className="flex flex-col items-center justify-center py-20">
+    <section className="resume-section" aria-label="Résumé">
       <a
         href="/deekshith_sripati.pdf"
         download
-        className="rounded-md bg-blue-500 px-6 py-3 font-medium text-white transition hover:bg-blue-600"
+        className="resume-download"
       >
-        Download My Resume
+        <i className="fas fa-file-pdf" aria-hidden="true" />
+        Download Résumé
       </a>
     </section>
-  );
+  )
 }
